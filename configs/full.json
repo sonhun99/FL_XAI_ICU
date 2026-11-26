@@ -1,0 +1,206 @@
+{
+  "profile": "full",
+  "purpose": "research",
+  "datasets": [
+    "mimiciii",
+    "mimiciv",
+    "eicu"
+  ],
+  "cohort_variants": {
+    "mimiciii": [
+      "all"
+    ],
+    "mimiciv": [
+      "all"
+    ],
+    "eicu": [
+      "all"
+    ]
+  },
+  "cohort": {
+    "minimum_age": 16,
+    "landmark_minutes": 1440,
+    "stay_policy": "all_eligible",
+    "window": "[0,1440)",
+    "unknown_availability": "event_time_proxy_with_limitation",
+    "hospital_count": 4,
+    "selection": "largest_eligible_hospitals",
+    "sample_limit": null
+  },
+  "split": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1,
+    "dpub_fraction_of_train_patients": 0.2,
+    "dpub_source": "internal",
+    "group": "patient_id",
+    "stratify": "patient_max_outcome"
+  },
+  "training": {
+    "seeds": [
+      42,
+      46,
+      47
+    ],
+    "client_count": 4,
+    "rounds": 5,
+    "trees_per_update": 50,
+    "student_trees": 1000,
+    "learning_rate": 0.05,
+    "max_depth": 6,
+    "num_leaves": 31,
+    "threads": 4,
+    "device": "cpu",
+    "teacher_device": "cuda",
+    "teacher_context_cap": 10000,
+    "teacher_ensembles": 4,
+    "distillation_objective": "reg:logistic",
+    "teacher_predict_batch_size": 1024,
+    "teacher_fit_mode": "fit_with_cache",
+    "teacher_expanded_kv_attention": true,
+    "teacher_fingerprint_feature": false,
+    "teacher_precision": "float32",
+    "teacher_memory_saving_mode": true,
+    "aggregation": "equal",
+    "preprocessing": "pooled_private_median_no_scaling",
+    "tuning": "none_fixed_parameters",
+    "validation_threshold": 0.5,
+    "calibration": "platt",
+    "teacher_local_context_cap": 2500
+  },
+  "explanation": {
+    "background_sizes": [
+      50,
+      100,
+      200
+    ],
+    "patient_sizes": [
+      100,
+      200,
+      300
+    ],
+    "seeds": [
+      71,
+      72,
+      73
+    ],
+    "primary_background": 100,
+    "primary_patients": 200,
+    "kernel_nsamples": 200,
+    "output": "probability",
+    "link": "identity",
+    "feature_perturbation": "interventional",
+    "additivity_tolerance": 0.02,
+    "top_k": [
+      5,
+      10,
+      20
+    ],
+    "sign_tolerance": 1e-06
+  },
+  "statistics": {
+    "bootstrap": 1000,
+    "permutations": 10000,
+    "ci": 0.95,
+    "bootstrap_seed": 801,
+    "permutation_seed": 802,
+    "alternative": "two-sided",
+    "srcc_categories": null,
+    "category_reason": "Validated universal clinical cutoffs are not established; report continuous estimates and uncertainty.",
+    "p_values": "exploratory",
+    "calibration_bins": 10
+  },
+  "order": {
+    "enabled": true,
+    "mode": "selected_permutations",
+    "limit": null,
+    "seed": 803,
+    "orders": [
+      "1234",
+      "4321",
+      "2413"
+    ]
+  },
+  "sensitivity": {
+    "synthetic_dpub": false,
+    "external_dpub": false,
+    "non_iid_alphas": [],
+    "hospital_counts": [],
+    "random_hospital_combinations": 0,
+    "perturbations": [],
+    "dca": false,
+    "dca_thresholds": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "nonexecution_reasons": {
+      "external_dpub": "External cohort access and schema validity require source-specific authorization and audit.",
+      "synthetic_dpub": "No clinically validated generator adopted; internal auxiliary cohort is the primary design.",
+      "non_iid": "MIMIC is a controlled IID benchmark; no heterogeneous-hospital robustness claim retained.",
+      "hospitals": "Primary scope is four largest eligible hospitals; broader representativeness is not asserted.",
+      "perturbation": "No shortcut-mitigation, causal or safety claim retained.",
+      "dca": "No clinical-utility or deployment claim retained."
+    }
+  },
+  "teacher_backend": "tabpfn",
+  "source": "auto",
+  "fixture_patients": 640,
+  "teacher_context_sensitivity_caps": [
+    10000
+  ],
+  "context_sensitivity": {
+    "enabled": true,
+    "modes": [
+      "total_budget"
+    ]
+  },
+  "analysis_design": {
+    "mode": "base_and_sides",
+    "anchor_training_seed": 42
+  },
+  "repository_commit": null,
+  "database_versions": {
+    "mimiciii": null,
+    "mimiciv": null,
+    "eicu": null
+  },
+  "execution": {
+    "checkpoint_version": 1,
+    "cpu_workers": 2,
+    "stat_chunk": 50,
+    "prediction_chunk": 1024
+  },
+  "additional_experiments": {
+    "context_seeds": [],
+    "kernel_budgets": [],
+    "high_risk_max_patients": 300,
+    "high_risk_selection_seed": 171,
+    "new_training_seeds": [],
+    "new_orders": [],
+    "reporting": "Preserve every original outcome. This is a new local-cap protocol; excluded seeds/orders remain archived, not falsely described as unperformed."
+  },
+  "context_comparison_local_cap": 10000,
+  "budget_protocol": {
+    "central_cap": 10000,
+    "local_cap": 2500,
+    "seeds": [
+      42,
+      46,
+      47
+    ],
+    "orders": [
+      "1234",
+      "4321",
+      "2413"
+    ],
+    "comparison_local_cap": 10000,
+    "precision": "float32",
+    "high_risk_max_patients": 300,
+    "high_risk_selection_seed": 171,
+    "reporting": "Preserve every original outcome. This is a new local-cap protocol; excluded seeds/orders remain archived, not falsely described as unperformed."
+  }
+}
