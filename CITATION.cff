@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: If you use this code in your research, please cite the paper below.
+title: FL_XAI_ICU
+type: software
+authors:
+- family-names: Son
+  given-names: Byounghoon
+- family-names: Chung
+  given-names: Jong-Moon
+repository-code: https://github.com/sonhun99/FL_XAI_ICU
+license: Apache-2.0
+preferred-citation:
+  type: article
+  authors:
+  - family-names: Son
+    given-names: Byounghoon
+  - family-names: Chung
+    given-names: Jong-Moon
+  title: 'Preserving explainability in federated learning for clinical decision-making:
+    SHAP explainability consistency analysis of ICU mortality prediction models'
+  journal: Scientific Reports
+  year: 2026
+  doi: 10.1038/s41598-026-79688-4
+  url: https://www.nature.com/articles/s41598-026-79688-4

@@ -1,5 +1,7 @@
 # FL_XAI_ICU
 
+**Scientific Reports (2026)** · [Read the open-access paper](https://www.nature.com/articles/s41598-026-79688-4)
+
 Research code for *Preserving Explainability in Federated Learning for Clinical Decision-Making: SHAP Explainability Consistency Analysis of ICU Mortality Prediction Models* by Byounghoon Son and Jong-Moon Chung.
 
 ## Start here
@@ -68,6 +70,23 @@ python run_experiment.py --profile smoke --fixture --no-sql --plan
 ```
 
 The fixture uses synthetic data and a lightweight teacher for pipeline checks. A fixture plan does not reproduce clinical results.
+
+## Citation
+
+If you use this code in your research, please cite the paper:
+
+Son, B. & Chung, J.-M. Preserving explainability in federated learning for clinical decision-making: SHAP explainability consistency analysis of ICU mortality prediction models. *Scientific Reports* (2026). [https://doi.org/10.1038/s41598-026-79688-4](https://doi.org/10.1038/s41598-026-79688-4)
+
+```bibtex
+@article{son2026flxaicu,
+  author  = {Son, Byounghoon and Chung, Jong-Moon},
+  title   = {Preserving explainability in federated learning for clinical decision-making: {SHAP} explainability consistency analysis of {ICU} mortality prediction models},
+  journal = {Scientific Reports},
+  year    = {2026},
+  doi     = {10.1038/s41598-026-79688-4},
+  url     = {https://doi.org/10.1038/s41598-026-79688-4}
+}
+```
 
 ## License
 
